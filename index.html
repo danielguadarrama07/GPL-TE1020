@@ -248,6 +248,7 @@ footer{background:#090f17}.footer{color:#8592a4;min-height:100px;font-size:.75re
         <div class="table-wrap"><table><caption class="sr">Inventario eléctrico del aula</caption><thead><tr><th scope="col">Equipo</th><th scope="col">Cantidad</th><th scope="col">Potencia por equipo (W)</th><th scope="col">Uso (h/día)</th><th scope="col">Consumo (kWh/día)</th><th scope="col"><span class="sr">Quitar fila</span></th></tr></thead><tbody id="loads"></tbody></table></div>
         <button type="button" class="btn secondary add" id="add">Añadir equipo</button>
         <p class="hint">La demanda simultánea supone que todos los equipos con horas de uso pueden operar al mismo tiempo.</p>
+        <details><summary>Fuente y precio de los focos del ejemplo</summary><p id="lighting-source">Focos del ejemplo — Steren FOC-F12W, luz fría, potencia nominal de 12 W, 1,050 lm y 6,500 K. Precio de referencia $29 MXN por unidad con IVA incluido, consultado el 4 de diciembre de 2026. Para 12 focos, referencia de compra $348 MXN. Cantidad y tiempo de uso son supuestos editables del caso. Con 12 unidades durante 6 h/día, el consumo calculado es 0.864 kWh/día. La compra de focos se informa aparte del presupuesto solar. Esta ficha conserva los datos del producto de referencia aunque se edite el inventario.</p><p><a href="https://www.steren.com.mx/foco-led-de-luz-fria-12-w.html" target="_blank" rel="noopener noreferrer">Ver producto y ficha técnica en Steren</a></p></details>
         <h3>Parámetros de diseño y costo</h3>
         <div class="fields">
           <label>Horas solares pico (h/día)<input type="number" name="hsp" min=".1" max="12" step=".01" required></label>
@@ -272,7 +273,7 @@ footer{background:#090f17}.footer{color:#8592a4;min-height:100px;font-size:.75re
       <p id="input-alert" aria-live="polite" class="notice" hidden></p>
     </section>
     <section id="resultados"><p class="eyebrow">DIMENSIONAMIENTO</p><h2>Resultados del sistema</h2><div id="results"></div></section>
-    <section id="catalogo"><p class="eyebrow">CATÁLOGO</p><h2>Equipos y precios de referencia</h2><p class="hint">Precios en MXN consultados el 3 de diciembre de 2026. Confirma disponibilidad, IVA y envío con el proveedor.</p><div id="catalog"></div></section>
+    <section id="catalogo"><p class="eyebrow">CATÁLOGO</p><h2>Equipos y precios de referencia</h2><p class="hint">Precios de paneles tomados de capturas de SYSCOM aportadas por el alumno e incorporadas el 4 de diciembre de 2026. Otros componentes consultados el 3 de diciembre. Confirma condiciones de venta y envío.</p><div id="catalog"></div></section>
     <section id="propuesta"><p class="eyebrow">PROPUESTA TÉCNICO-COMERCIAL</p><h2>Genera el reporte GPL</h2><p>El reporte toma los cálculos, las gráficas, el presupuesto y las fuentes del caso que estás viendo.</p>
       <div class="fields two report-fields">
         <label>Nombre del alumno<input id="student-name" maxlength="85" form="inputs" name="name" autocomplete="off" required></label>
@@ -291,12 +292,14 @@ const logo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAC6CAIAAAA/J+Cv
 'use strict';
 
 const consulted = '3 de diciembre de 2026';
+const panelPriceNote = "Los paneles se valoran proporcionalmente desde la captura SYSCOM del alumno: pallet LONGi LR772HVH645M/36PALLET de 36 módulos a $82,489.05 MXN más IVA de 16%. Total del pallet con IVA $95,687.30; referencia por panel $2,657.98 con IVA. El presupuesto académico usa solo los módulos del arreglo. Ese valor proporcional no garantiza venta por pieza ni aplica el descuento por pallet a compras pequeñas. Si se exige comprar el pallet completo, se debe presupuestar su importe completo. Fecha original de la captura no visible; incorporada el 4 de diciembre de 2026. Vigencia y flete por confirmar. La ficha técnica enlazada está marcada como Draft por el fabricante; usa Isc 15.21 A, mayor que los 15.17 A de la descripción web.";
+const panelComparisons = [["LONGi Explorer 645 W", 36, 82489.05], ["LONGi Light Design 540 W", 36, 89929.33], ["LEAPTON bifacial 620 W BLK", 37, 75834.75], ["LEAPTON bifacial 660 W", 37, 88186.89], ["LONGi Antidust 645 W", 35, 80119.18], ["LEAPTON bifacial 730 W", 34, 80148.23]];
 const catalog = {
-  panel: { type: 'Panel solar', brand: 'JA Solar', model: 'JAM72S30-550/MR', price: 3111.25, supplier: 'Más Energías', stock: 'Precio publicado · sin existencias al consultar',
-    offer: 'https://masenergias.com/tienda/paneles-solares/panel-solar-550w-ja-solar/',
-    sheet: 'https://www.uhu.es/sites/default/files/2023-06/GP-KN-0085-P%20MARQUESINAS%20SOLARES%20UNIVERSIDAD%20DE%20HUELVA_REV02_FIRM%20%281%29.pdf#page=48',
-    spec: '550 Wp · Vmp 41.96 V · Imp 13.11 A · Voc 49.90 V · Isc 14.00 A',
-    w: 550, vmp: 41.96, imp: 13.11, voc: 49.9, isc: 14, vocTemp: -.00275 },
+  panel: { type: 'Panel solar', brand: 'LONGi', model: 'LR772HVH645M · Hi-MO X10 Explorer', price: 2657.98, supplier: 'SYSCOM · referencia proporcional de pallet', stock: 'Captura aportada por el alumno · $82,489.05 + IVA por 36 módulos · venta individual por confirmar',
+    offer: 'https://betaweb.syscom.mx/products/237575',
+    sheet: 'https://ftp3.syscom.mx/usuarios/ftp/2026/09/09/1858/LR7-72HVH_630-650M_30-30_15-Explorer_V1.0-_EN_-_Draft__1_.pdf',
+    spec: '645 Wp · Vmp 44.46 V · Imp 14.51 A · Voc 53.80 V · Isc 15.21 A (ficha PDF) · coef. Voc −0.20%/°C',
+    w: 645, vmp: 44.46, imp: 14.51, voc: 53.8, isc: 15.21, vocTemp: -.002 },
   mppt: { type: 'Controlador solar', brand: 'Victron Energy', model: 'SmartSolar MPPT 150/45', price: 4190.42, supplier: 'SolarSupply', stock: 'Precio publicado',
     offer: 'https://solarsupply.mx/producto/victron-vic-smartsolar-150-45',
     sheet: 'https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-35__150-45/es/technical-specifications.html',
@@ -325,7 +328,7 @@ const demo = {
   overlap: 65, pf: .9, ac: 120, series: 0, parallel: 0, batteries: 0, extras: 11500,
   name: 'Daniel Arturo Guadarrama Félix', id: '',
   loads: [
-    { name: 'Luminarias LED', qty: 12, w: 18, hours: 6 },
+    { name: 'Steren FOC-F12W LED', qty: 12, w: 12, hours: 6 },
     { name: 'Computadoras portátiles', qty: 10, w: 45, hours: 5 },
     { name: 'Proyector', qty: 1, w: 250, hours: 2 },
     { name: 'Ventiladores', qty: 2, w: 70, hours: 5 },
@@ -642,7 +645,8 @@ const systemSpecs = r => [
   ['Inversor y demanda', '120 V CA · '+fmt(r.peakW,0)+' W · '+fmt(r.peakVA,0)+' VA de demanda'],
 ];
 const reportNotes = [
-  'Las cifras del aula precargada son de demostración. Las horas solares, la tarifa y el perfil de uso son entradas editables.',
+  panelPriceNote,
+  'El aula precargada es un caso de demostración. La potencia de los focos proviene de Steren FOC-F12W. Las cantidades, los demás equipos, las horas solares, la tarifa y el perfil de uso son supuestos editables.',
   'Consumo = suma de cantidad × potencia × horas. Demanda = suma de potencias de los equipos en uso. Los VA se estiman con un factor de potencia común.',
   'Producción diaria = potencia instalada × horas solares pico × rendimiento global. Para el arranque FV se aplica un margen ilustrativo del 15% en Vmp y para corriente se usa 1.25 × Isc.',
   'La autonomía parte del banco cargado y supone una carga crítica constante, sin aporte solar. Capacidad útil CA = kWh nominales × descarga permitida × 92%. La corriente continua de batería depende de la temperatura y del BMS.',
@@ -687,15 +691,15 @@ function assumptions(r) {
 }
 function sources() {
   return Object.values(catalog).flatMap(p=>[[p.brand+' '+p.model+' · ficha técnica',p.sheet],[p.supplier+' · precio de '+p.type.toLowerCase(),p.offer]])
-    .concat([['Victron · integración y compatibilidad con Pylontech US5000',compatSource]]);
+    .concat([['Steren FOC-F12W — potencia 12 W y precio $29 MXN; consulta 04/12/2026','https://www.steren.com.mx/foco-led-de-luz-fria-12-w.html'],['Victron · integración y compatibilidad con Pylontech US5000',compatSource]]);
 }
 function reportData(r) {
   return [
     {heading:'Resumen ejecutivo', texts:[summary(r)]},
-    {heading:'Consumo eléctrico del aula', texts:['Demanda simultánea: '+fmt(r.peakW,0)+' W. Consumo diario: '+fmt(r.daily,3)+' kWh.'], table:[loadHeaders, loadRows(r)]},
+    {heading:'Consumo eléctrico del aula', texts:[byId('lighting-source').textContent,'Demanda simultánea: '+fmt(r.peakW,0)+' W. Consumo diario: '+fmt(r.daily,3)+' kWh.'], table:[loadHeaders, loadRows(r)]},
     {heading:'Dimensionamiento y compatibilidad', texts:['Mínimo por energía: '+r.panelTarget+' paneles. Se consideran ramas iguales. El controlador solar une el arreglo con el banco de 48 V y el inversor alimenta las cargas en CA. Cerbo GX comunica el BMS con los equipos Victron.'], table:[['Indicador','Resultado'],systemSpecs(r)], bullets:r.checks.map(x=>(x.ok?'Cumple: ':'Revisar: ')+x.label+'. '+x.reason)},
     {heading:'Especificaciones de los equipos', table:[['Equipo','Especificación'],Object.values(catalog).map(p=>[p.brand+' '+p.model,p.spec])]},
-    {heading:'Presupuesto preliminar', table:[budgetHeaders,budgetRows(r)], textsAfter:['Inversión total: '+mxn(r.investment)+'. Precios de referencia al '+consulted+'. Confirma existencias y condiciones de compra. El panel consultado aparece sin existencias.']},
+    {heading:'Presupuesto preliminar', texts:[panelPriceNote], table:[budgetHeaders,budgetRows(r)], textsAfter:['Inversión total: '+mxn(r.investment)+'. Precios de referencia al '+consulted+'. Otros componentes consultados el 3 de diciembre. Paneles según capturas del alumno incorporadas el 4 de diciembre. Confirma existencias y condiciones de compra.']},
     {heading:'Ahorro y recuperación', table:[['Indicador','Estimación'],economics(r)], charts:charts(r)},
     {heading:'Supuestos y limitaciones', texts:[assumptions(r)], bullets:reportNotes},
     {heading:'Anexos y referencias técnicas', texts:['Consulta de precios y fichas: '+consulted+'.'], links:sources()},
@@ -736,7 +740,7 @@ function collect() {
   return input;
 }
 function systemMap(r) {
-  const blocks = [['PANELES',r.pv.total+' × 550 Wp',fmt(r.pv.s,0)+' serie · '+fmt(r.pv.p,0)+' paralelo'],['CONTROLADOR','MPPT 150/45',fmt(r.pv.vmp)+' V de operación'],['ALMACENAMIENTO',fmt(r.nBat*4.8,1)+' kWh',r.nBat+' batería(s) · 48 V'],['AULA',fmt(r.daily,3)+' kWh/día',fmt(r.peakW,0)+' W de demanda']];
+  const blocks = [['PANELES',r.pv.total+' × '+catalog.panel.w+' Wp',fmt(r.pv.s,0)+' serie · '+fmt(r.pv.p,0)+' paralelo'],['CONTROLADOR','MPPT 150/45',fmt(r.pv.vmp)+' V de operación'],['ALMACENAMIENTO',fmt(r.nBat*4.8,1)+' kWh',r.nBat+' batería(s) · 48 V'],['AULA',fmt(r.daily,3)+' kWh/día',fmt(r.peakW,0)+' W de demanda']];
   return '<div class="system-map">'+blocks.map(([label,value,note])=>'<div class="system-node"><small>'+label+'</small><b>'+esc(value)+'</b><span>'+esc(note)+'</span><i class="pulse-line" aria-hidden="true"></i></div>').join('')+'</div>';
 }
 function resultHtml(r) {
@@ -792,7 +796,7 @@ byId('catalog').innerHTML = '<div class="catalog-grid">'+Object.values(catalog).
   '<article class="product"><div class="product-art" aria-hidden="true"><i class="'+(p.type==='Panel solar'?'pv-art':p.type==='Batería LFP'?'battery-art':'device-art')+'"></i></div><p class="eyebrow">'+esc(p.type)+'</p><h3>'+esc(p.brand+' '+p.model)+'</h3><p>'+esc(p.spec)+'</p><p><b>'+
   mxn(p.price)+'</b><br>'+esc(p.supplier)+'<br>'+esc(p.stock)+'</p><a href="'+esc(p.sheet)+'" target="_blank" rel="noopener">Ficha técnica</a><a href="'+
   esc(p.offer)+'" target="_blank" rel="noopener">Precio publicado</a></article>').join('')+
-  '</div><a href="'+compatSource+'" target="_blank" rel="noopener">Compatibilidad Victron y Pylontech</a>';
+  '</div><details><summary>Comparar precios de las capturas SYSCOM</summary><p>'+esc(panelPriceNote)+'</p>'+table(['Panel','Módulos por pallet','Pallet sin IVA','Por módulo sin IVA','Por módulo con IVA'], panelComparisons.map(([name,n,price])=>[name,String(n),mxn(price),mxn(price/n),mxn(price/n*1.16)]))+'</details><a href="'+compatSource+'" target="_blank" rel="noopener">Compatibilidad Victron y Pylontech</a>';
 document.addEventListener('input', e=>{if(e.target.form===form || inventory.contains(e.target)) refresh();});
 form.addEventListener('submit', e=>{e.preventDefault();refresh();});
 byId('demo').addEventListener('click', resetDemo);
