@@ -208,9 +208,29 @@ footer{background:#090f17}.footer{color:#8592a4;min-height:100px;font-size:.75re
 
 @media screen{label,.hint{font-size:.9rem}th{font-size:.8rem}.checks strong{font-size:.9rem}.checks .meta,.product p,.product a{font-size:.875rem}.tile span{font-size:.875rem}.hero-bottom .wrap{font-size:.8rem}.system-node small,.system-node span{font-size:.82rem}.hero h1{font-size:clamp(4.4rem,7.5vw,6.5rem)}.product .eyebrow{font-size:.75rem}.panel-header,.panel-caption,.panel-metrics span{font-size:.82rem}.hero-bottom span:last-child{font-size:.72rem}}
 @media(max-width:650px){.hero h1{font-size:4.3rem}.hero-inner{padding-top:126px}.hero-bottom .wrap{font-size:.66rem}.hero-bottom span:last-child{display:none}.fields{grid-template-columns:1fr}}
+
+/* GPL interactive workspace */
+@media screen {
+.work-area{max-width:1220px}.work-area>section{margin:42px 0;padding:38px;border:1px solid #dfe5eb;border-radius:24px;background:#fff;box-shadow:0 14px 45px #11253808;scroll-margin-top:95px}
+.work-area h2{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.045em}.work-area .eyebrow{letter-spacing:.15em}.section-head{gap:20px}.fields label{padding:15px;background:#f4f7fa;border:1px solid #e7edf2;border-radius:12px;font-weight:500}.fields input,.fields select{margin-top:4px;border-color:#d6dee6;background:#fff;height:46px;font-size:1rem}.fields label:focus-within{border-color:#c63743;box-shadow:0 0 0 3px #bc233b0b}input:focus,select:focus{outline:2px solid #bc233b;outline-offset:2px}
+#loads tr{transition:background .2s}#loads tr:hover{background:#f6f8fb}#loads input{border-color:transparent;background:#f4f6f9;border-radius:9px}#loads .load-energy{font-weight:700;color:#b82337;font-size:1.05rem;white-space:nowrap}th{padding:15px 10px;background:#f6f8fa;font-weight:600}td{padding:12px 10px}details{margin-top:12px;border:1px solid #e3e9ee;border-radius:12px;padding:16px}summary{font-weight:600}summary::marker{color:#b82337}
+.live-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;margin:24px 0;background:#111d2d;color:#fff;border-radius:14px}.live-strip small{color:#b4c4d5}.live-strip strong{font-size:1.5rem;font-variant-numeric:tabular-nums}.live-strip .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79e8bd;margin-right:8px}.load-meter{height:5px;background:#25374e;border-radius:8px;margin-top:9px;overflow:hidden}.load-meter i{display:block;height:100%;background:#f1636d;transition:width .4s}
+#resultados{background:radial-gradient(ellipse at 95% 0,#20384d,transparent 45%),#0d1623;color:#eaf1f8;border-color:#223346;box-shadow:0 30px 80px #0b172829}#resultados h2,#resultados h3{color:#fff}#resultados .eyebrow{color:#ffa2a9}#resultados .hint,#resultados .meta{color:#b7c7d8}#resultados .ok{color:#82e0b9}#resultados .bad{color:#ff919a}#resultados .tile{background:linear-gradient(145deg,#213247,#142233);border-color:#304258;border-radius:16px;padding:21px}#resultados .tile strong{color:#fff;font-size:1.75rem;font-variant-numeric:tabular-nums}#resultados .tile span{color:#bccbdd}#resultados table{color:#d5e1ec;font-size:.9rem}#resultados th{background:#213247;color:white}#resultados td,#resultados th{border-color:#2b3b4f}#resultados details{border-color:#314256}#resultados .chart{background:#142334;border-color:#314256;padding:22px;border-radius:16px}#resultados .track{background:#2c4056;height:12px}#resultados .track span{background:linear-gradient(90deg,#d4485e,#ff8e96);border-radius:8px;animation:bar-in .55s ease-out;transform-origin:left}#resultados .system-node{background:#182b3e;border-color:#354c65;position:relative;overflow:hidden}#resultados .system-node b{color:white}#resultados .system-node span,#resultados .system-node small{color:#c0d2e2}.system-node:after{content:'';position:absolute;bottom:0;left:0;width:30%;height:2px;background:linear-gradient(90deg,transparent,#ff8d98,transparent);animation:energy-flow 3.5s linear infinite}.system-node:nth-child(2):after{animation-delay:.7s}.system-node:nth-child(3):after{animation-delay:1.4s}
+.lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:22px;border:1px solid #364c63;border-radius:16px;padding:24px;margin:24px 0;background:#ffffff05}.lab-controls label{font-weight:500;color:#e7f0f8;font-size:1rem}.lab-controls output{font-size:1.3rem;font-weight:700;color:#ffc0c6;float:right}.lab-controls input{height:28px;padding:0;accent-color:#ed6e7d;background:transparent;cursor:pointer}.lab-controls p{grid-column:1/-1;margin:0;color:#b7c7d8;font-size:.875rem}
+.result-tabs{display:flex;gap:5px;border-bottom:1px solid #34465c;margin:25px 0}.result-tabs button{background:none;border:0;color:#b6c8dc;font:inherit;padding:13px 18px;border-bottom:3px solid transparent;cursor:pointer}.result-tabs button[aria-selected=true]{color:#fff;border-color:#ff8896;font-weight:700}.result-tabs button:hover{color:#ffc0c6}.result-tabs button:focus-visible{outline:2px solid #ff8896;outline-offset:-4px}.result-page[hidden]{display:none}.result-page{animation:page-in .35s ease-out}
+.visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:25px 0}.visual-card{padding:25px;border:1px solid #31475f;border-radius:18px;background:#142436}.visual-card h3{font-size:1.1rem!important;margin:0 0 18px}.visual-card p{color:#bbcddd;font-size:.9rem}.donut-layout{display:flex;align-items:center;gap:24px}.donut-wrap{position:relative;width:160px;flex:none}.donut-wrap svg{width:100%;display:block;transform:rotate(-90deg)}.donut-center{position:absolute;inset:0;display:grid;align-content:center;text-align:center}.donut-center strong{font-size:1.9rem;line-height:1.15}.donut-center small{color:#adc1d4}.donut-legend{list-style:none;padding:0;margin:0;flex:1}.donut-legend li{display:flex;gap:7px;justify-content:space-between;align-items:center;margin:10px 0;font-size:.8rem}.donut-legend i{width:7px;height:7px;border-radius:50%;flex:none}.donut-legend span{flex:1}.donut-legend b{font-variant-numeric:tabular-nums}.array-visual{display:grid;gap:8px;transform:perspective(600px) rotateX(15deg);margin:18px auto 22px;max-width:320px;min-height:105px}.pv-module{display:block;background:repeating-linear-gradient(0deg,transparent 0 15px,#7891a140 16px 17px),repeating-linear-gradient(90deg,#153b60 0 20px,#8fabb560 21px 22px);border:3px solid #afc3d0;border-radius:3px;min-height:80px;box-shadow:3px 6px 0 #050c1480;position:relative}.pv-module:before{content:'';position:absolute;inset:0;background:linear-gradient(130deg,#ffffff40,transparent 60%)}.array-label{text-align:center;font-size:.85rem;color:#d1e0ed}.array-label strong{color:#ffacb6}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}.checks li{padding:17px;border:1px solid #304359;border-radius:12px;background:#172638;margin:0}.checks strong{display:block;margin-bottom:7px}.checks .meta{font-size:.875rem}.forecast{width:100%;display:block;height:auto;max-height:300px}.forecast text{font-family:inherit;fill:#b7c8d9;font-size:12px}.forecast .zero{stroke:#7890aa;stroke-dasharray:4 4}.forecast .savings-line{stroke:#87e4be;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.forecast .investment-line{stroke:#ff9ca6;stroke-width:2;stroke-dasharray:5 5}.forecast-labels{display:flex;flex-wrap:wrap;gap:20px;font-size:.85rem;color:#c4d3e2}.forecast-labels i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}.result-status{border-left:3px solid #74d8b0;padding:10px 17px;background:#79deb50a;border-radius:0 9px 9px 0}.result-status.bad{border-color:#ff919a}#results>p.result-status:first-child{background:#132e2d;border:1px solid #2e5b50;color:#a5efcd;font-size:.95rem}#results>p.result-status.bad:first-child{background:#3b202a;border-color:#75404d;color:#ffbdc5}
+.product{box-shadow:0 10px 28px #142d4508;position:relative;border-radius:18px!important}.product-art{height:160px!important;background:radial-gradient(ellipse at center,#f1f5f9,#e6edf3)!important;border-radius:12px}.product .pv-art{transform:perspective(300px) rotateY(-14deg) rotateX(8deg)}.product:hover .pv-art{transform:perspective(300px) rotateY(0) rotateX(0);transition:transform .4s}.product a{border:1px solid #dbe3eb;border-radius:8px;padding:7px 10px;font-size:.875rem}.product .eyebrow{color:#a82334}#catalogo .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product b{font-size:1.35rem;color:#a82334}.report-banner{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-bottom:25px}.report-preview{background:white;transform:rotate(4deg);border-radius:4px;padding:25px;max-width:280px;justify-self:center;box-shadow:0 24px 50px #0005;color:#172537;aspect-ratio:.77}.report-preview small{font-weight:700;color:#b52336;letter-spacing:.12em}.report-preview h3{color:#172537!important;font-size:1.6rem;margin:24px 0 12px}.report-preview .paper-rule{height:5px;background:#e2e9ee;margin:9px 0;border-radius:2px}.report-preview .paper-rule:nth-child(odd){width:72%}.report-preview .paper-chart{height:65px;display:flex;gap:7px;align-items:end;margin-top:24px}.paper-chart i{flex:1;background:#bc3447;border-radius:2px 2px 0 0}.report-preview p{font-size:.7rem!important;color:#607184}.report-metrics{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}.report-metrics strong{font-size:1.25rem}.report-metrics small{display:block;color:#c0cbd9;font-size:.8rem}#propuesta{background:linear-gradient(135deg,#192839,#0c1723)!important}#propuesta .fields label{background:#213245;border-color:#374a60;color:#d7e2ed}#propuesta .fields input{background:#152235;border-color:#41536b;color:#fff}#propuesta .secondary{background:#23384c;color:white;border-color:#506478}
+.work-area>section.reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.work-area>section.reveal-ready.is-visible{opacity:1;transform:none}.progress-rail{position:fixed;top:0;left:0;height:3px;width:100%;z-index:200;background:#bf3448;transform:scaleX(0);transform-origin:left;pointer-events:none}.updated-flash{animation:update-flash .6s ease-out}@keyframes bar-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes energy-flow{from{left:-30%}to{left:100%}}@keyframes page-in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes update-flash{0%{box-shadow:0 0 0 2px #f298a5}100%{box-shadow:0 0 0 8px transparent}}
+@media(max-width:1000px){.work-area>section{padding:26px}.visual-grid{grid-template-columns:1fr}.donut-layout{justify-content:center}#catalogo .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.work-area>section{padding:22px 16px;margin:24px 0;border-radius:16px}.live-strip{gap:10px;padding:15px;flex-wrap:wrap}.live-strip strong{font-size:1.2rem}.lab-controls{grid-template-columns:1fr;padding:18px;gap:16px}.result-tabs button{font-size:.875rem;padding:12px 10px}.visual-card{padding:19px}.donut-wrap{width:122px}.donut-layout{gap:14px}.donut-center strong{font-size:1.45rem}.checks{grid-template-columns:1fr}#catalogo .catalog-grid{grid-template-columns:1fr}.report-banner{grid-template-columns:1fr}.report-preview{display:none}.fields.two{grid-template-columns:1fr}.bar-row{grid-template-columns:minmax(90px,1.4fr) minmax(50px,1fr) minmax(68px,.8fr)}.fields label{padding:12px}.section-head{flex-wrap:wrap}.table-wrap{max-width:100%}#resultados .tile strong{font-size:1.45rem}.result-tabs{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.work-area>section.reveal-ready{opacity:1;transform:none}.progress-rail{display:none}}
+}
+
 </style>
 </head>
 <body>
+<div class="progress-rail screen" id="reading-progress" aria-hidden="true"></div>
 <a class="skip" href="#simulador">Ir al simulador</a>
 <header class="top screen">
   <div class="wrap header">
@@ -240,6 +260,7 @@ footer{background:#090f17}.footer{color:#8592a4;min-height:100px;font-size:.75re
     <section id="simulador">
       <div class="section-head"><div><p class="eyebrow">SIMULADOR</p><h2>Consumo del aula</h2></div><button type="button" class="btn secondary" id="demo">Cargar caso de aula</button></div>
       <p class="hint">El ejemplo de Culiacán usa datos de demostración. Cambia los equipos y sus horas de uso para probar tu propio caso.</p>
+      <div class="live-strip" id="load-summary" role="status" aria-live="polite"></div>
       <form id="inputs">
         <div class="fields two">
           <label>Nombre del proyecto <input name="project" maxlength="80" required></label>
@@ -272,9 +293,9 @@ footer{background:#090f17}.footer{color:#8592a4;min-height:100px;font-size:.75re
       </form>
       <p id="input-alert" aria-live="polite" class="notice" hidden></p>
     </section>
-    <section id="resultados"><p class="eyebrow">DIMENSIONAMIENTO</p><h2>Resultados del sistema</h2><div id="results"></div></section>
+    <section id="resultados"><p class="eyebrow">DIMENSIONAMIENTO</p><h2>Tu energía, en perspectiva.</h2><p class="hint">Explora el sistema y descubre cómo cambia al ajustar el sol y el costo de la energía.</p><div class="lab-controls"><label>Horas solares pico <output id="sun-value" for="sun-slider">5.0 h</output><input id="sun-slider" aria-label="Explorar horas solares pico" type="range" min="0.1" max="12" step="0.1" value="5"></label><label>Tarifa eléctrica <output id="tariff-value" for="tariff-slider">$3.20 / kWh</output><input id="tariff-slider" aria-label="Explorar tarifa eléctrica" type="range" min="0" max="100" step="0.1" value="3.2"></label><p>Estos controles actualizan los parámetros del simulador, los resultados y el PDF. Las estimaciones dependen de los supuestos del modelo.</p></div><div id="results"></div></section>
     <section id="catalogo"><p class="eyebrow">CATÁLOGO</p><h2>Equipos y precios de referencia</h2><p class="hint">Precios de paneles tomados de capturas de SYSCOM aportadas por el alumno e incorporadas el 4 de diciembre de 2026. Otros componentes consultados el 3 de diciembre. Confirma condiciones de venta y envío.</p><div id="catalog"></div></section>
-    <section id="propuesta"><p class="eyebrow">PROPUESTA TÉCNICO-COMERCIAL</p><h2>Genera el reporte GPL</h2><p>El reporte toma los cálculos, las gráficas, el presupuesto y las fuentes del caso que estás viendo.</p>
+    <section id="propuesta"><p class="eyebrow">PROPUESTA TÉCNICO-COMERCIAL</p><div class="report-banner"><div><h2>Tu propuesta.<br>Lista para presentar.</h2><p>Convierte este escenario en una propuesta con consumo, selección de equipos, presupuesto y referencias.</p><div class="report-metrics" id="report-metrics"></div></div><div class="report-preview" aria-hidden="true"><small>GPL / ENERGÍA SOLAR</small><h3>Propuesta<br>técnico-comercial</h3><p>Vista ilustrativa del documento</p><div class="paper-rule"></div><div class="paper-rule"></div><div class="paper-rule"></div><div class="paper-chart"><i style="height:30%"></i><i style="height:47%"></i><i style="height:65%"></i><i style="height:83%"></i><i style="height:100%"></i></div><div class="paper-rule"></div></div></div>
       <div class="fields two report-fields">
         <label>Nombre del alumno<input id="student-name" maxlength="85" form="inputs" name="name" autocomplete="off" required></label>
         <label>Matrícula<input id="student-id" maxlength="20" form="inputs" name="id" autocomplete="off" placeholder="Matrícula para el PDF"></label>
@@ -743,14 +764,37 @@ function systemMap(r) {
   const blocks = [['PANELES',r.pv.total+' × '+catalog.panel.w+' Wp',fmt(r.pv.s,0)+' serie · '+fmt(r.pv.p,0)+' paralelo'],['CONTROLADOR','MPPT 150/45',fmt(r.pv.vmp)+' V de operación'],['ALMACENAMIENTO',fmt(r.nBat*4.8,1)+' kWh',r.nBat+' batería(s) · 48 V'],['AULA',fmt(r.daily,3)+' kWh/día',fmt(r.peakW,0)+' W de demanda']];
   return '<div class="system-map">'+blocks.map(([label,value,note])=>'<div class="system-node"><small>'+label+'</small><b>'+esc(value)+'</b><span>'+esc(note)+'</span><i class="pulse-line" aria-hidden="true"></i></div>').join('')+'</div>';
 }
+
+let resultView = 'overview';
+function donut(r) {
+  const colors=['#fa8798','#89cfec','#b5a1ed','#f2cc7a','#7bd2b4','#c5d1df'];
+  let offset=0;
+  const arcs=r.loads.filter(x=>x.energy>0).map((row,i)=>{
+    const percent=row.energy/r.daily*100, piece='<circle cx="80" cy="80" r="62" pathLength="100" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="17" stroke-dasharray="'+percent+' '+(100-percent)+'" stroke-dashoffset="'+(-offset)+'"><title>'+esc(row.name)+' '+fmt(row.energy,3)+' kWh/día</title></circle>';offset+=percent;return piece;
+  }).join('');
+  return '<div class="donut-layout"><div class="donut-wrap"><svg viewBox="0 0 160 160" role="img" aria-label="Distribución del consumo diario por equipo">'+arcs+'</svg><div class="donut-center"><strong>'+fmt(r.daily,2)+'</strong><small>kWh / día</small></div></div><ul class="donut-legend">'+r.loads.filter(x=>x.energy>0).map((row,i)=>'<li><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(row.name)+'</span><b>'+fmt(row.energy/r.daily*100,0)+'%</b></li>').join('')+'</ul></div>';
+}
+function arrayVisual(r) {
+  const shown=Math.min(24,r.pv.total), cols=Math.min(4,Math.max(1,r.pv.s));
+  return '<div class="array-visual" aria-hidden="true" style="grid-template-columns:repeat('+cols+',1fr)">'+Array.from({length:shown},()=>'<i class="pv-module"></i>').join('')+'</div><div class="array-label"><strong>'+r.pv.total+' módulos · '+fmt(r.pv.w/1000,2)+' kWp</strong><br>'+r.pv.s+' en serie × '+r.pv.p+' en paralelo</div><p>Vista conceptual del arreglo'+(r.pv.total>24?' · se muestran 24 módulos':'')+'. La configuración eléctrica se detalla en la pestaña Técnica.</p>';
+}
+function forecast(r) {
+  const years=r.payback!==null?Math.min(50,Math.max(10,Math.ceil(r.payback/5)*5+5)):25;
+  const max=Math.max(1,r.investment,r.saving*years), x=y=>55+y/years*600, y=v=>215-v/max*180;
+  const points=Array.from({length:years+1},(_,i)=>x(i)+','+y(i*r.saving)).join(' ');
+  const lines=[0,years/2,years].map(i=>'<text x="'+x(i)+'" y="244" text-anchor="middle">'+fmt(i,0)+' años</text>').join('');
+  return '<svg class="forecast" viewBox="0 0 700 260" role="img" aria-label="Ahorro acumulado e inversión inicial a '+years+' años. Recuperación simple '+(r.payback===null?'no estimable':fmt(r.payback,1)+' años')+'"><line class="zero" x1="55" x2="655" y1="215" y2="215"/><line class="investment-line" x1="55" x2="655" y1="'+y(r.investment)+'" y2="'+y(r.investment)+'"/><polyline class="savings-line" points="'+points+'"/><text x="55" y="20">'+mxn(max)+'</text>'+lines+'</svg><div class="forecast-labels"><span><i style="background:#87e4be"></i>Ahorro acumulado</span><span><i style="background:#ff9ca6"></i>Inversión inicial</span></div><p class="hint">Proyección simple con tarifa y ahorro anual constantes. Omite degradación, mantenimiento y reposiciones.'+(r.payback!==null&&r.payback>years?' La recuperación calculada queda fuera del horizonte mostrado.':'')+'</p>';
+}
 function resultHtml(r) {
-  const status = r.valid ? 'El escenario cumple las comprobaciones del modelo.' : 'Revisa los límites marcados. Los importes corresponden a un escenario con ajustes pendientes.';
-  return '<p class="'+(r.valid?'ok':'bad')+'"><strong>'+status+'</strong></p>'+
-    tiles([['Consumo diario',fmt(r.daily,3)+' kWh'],['Demanda simultánea',fmt(r.peakW,0)+' W'],['Generación estimada',fmt(r.production)+' kWh/día'],['Mínimo por energía',r.panelTarget+' panel(es)']])+
-    systemMap(r)+table(['Indicador','Resultado'],systemSpecs(r))+
-    '<h3>Comprobaciones eléctricas y de cobertura</h3><ul class="checks">'+r.checks.map(x=>'<li><strong class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'Cumple':'Revisar')+' · '+esc(x.label)+'</strong> <span class="meta">'+esc(x.reason)+'</span></li>').join('')+'</ul>'+
-    '<h3>Evaluación económica</h3>'+tiles(economics(r))+table(budgetHeaders,budgetRows(r))+charts(r).map(chartHtml).join('')+
-    '<details><summary>Ver supuestos del modelo</summary><p>'+esc(assumptions(r))+'</p><ul>'+reportNotes.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul></details>';
+  const status=r.valid?'El escenario cumple las comprobaciones del modelo.':'El escenario requiere ajustes. Consulta los límites en Técnica.';
+  const tab=(id,label)=>'<button type="button" role="tab" id="tab-'+id+'" aria-selected="'+(resultView===id)+'" aria-controls="view-'+id+'" tabindex="'+(resultView===id?'0':'-1')+'" data-view="'+id+'">'+label+'</button>';
+  const panel=(id,html)=>'<div class="result-page" role="tabpanel" id="view-'+id+'" aria-labelledby="tab-'+id+'"'+(resultView===id?'':' hidden')+'>'+html+'</div>';
+  return '<p class="result-status '+(r.valid?'ok':'bad')+'"><strong>'+status+'</strong></p>'+tiles([['Consumo diario',fmt(r.daily,3)+' kWh'],['Demanda simultánea',fmt(r.peakW,0)+' W'],['Generación estimada',fmt(r.production)+' kWh/día'],['Ahorro anual',mxn(r.saving)]])+
+  '<div class="result-tabs" role="tablist" aria-label="Explorar resultados">'+tab('overview','Vista general')+tab('technical','Técnica')+tab('economic','Inversión y ahorro')+'</div>'+
+  panel('overview','<div class="visual-grid"><div class="visual-card"><h3>¿Dónde se consume la energía?</h3>'+donut(r)+'</div><div class="visual-card"><h3>Tu arreglo fotovoltaico</h3>'+arrayVisual(r)+'</div></div><h3>Del sol al aula</h3>'+systemMap(r)+charts(r).map(chartHtml).join(''))+
+  panel('technical',table(['Indicador','Resultado'],systemSpecs(r))+'<h3>Comprobaciones eléctricas y de cobertura</h3><ul class="checks">'+r.checks.map(x=>'<li><strong class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'Cumple':'Revisar')+' · '+esc(x.label)+'</strong><span class="meta">'+esc(x.reason)+'</span></li>').join('')+'</ul>')+
+  panel('economic',tiles(economics(r))+'<div class="visual-card"><h3>El ahorro a lo largo del tiempo</h3>'+forecast(r)+'</div><h3>Presupuesto del sistema</h3>'+table(budgetHeaders,budgetRows(r))+'<p class="hint">'+esc(panelPriceNote)+'</p>')+
+  '<details><summary>Supuestos y límites de esta estimación</summary><p>'+esc(assumptions(r))+'</p><ul>'+reportNotes.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul></details>';
 }
 function refresh() {
   const p = collect();
@@ -768,10 +812,13 @@ function refresh() {
     byId('hero-savings').textContent = '—';
     document.querySelector('.panel-tag').textContent = 'COMPLETA LOS DATOS';
     active = null;
+    byId('load-summary').textContent='Completa el inventario para calcular el consumo.';
+    byId('report-metrics').textContent='Completa los datos para preparar la propuesta.';
     return;
   }
   msg.hidden = true;
   active = calculate(p);
+  updateWorkspace(active);
   active.loads.forEach((r,i)=>{inventory.rows[i].querySelector('.load-energy').textContent=fmt(r.energy,3);});
   byId('results').innerHTML = resultHtml(active);
   byId('hero-production').textContent = fmt(active.production);
@@ -831,6 +878,27 @@ byId('pdf').addEventListener('click', async ()=>{
     status.textContent = 'No se pudo descargar el archivo. Usa Imprimir reporte y selecciona Guardar como PDF.';
   }
 });
+
+function updateWorkspace(r) {
+  byId('load-summary').innerHTML='<div><small><span class="live-dot"></span>INVENTARIO EN VIVO</small><br><strong>'+r.loads.reduce((n,row)=>n+row.qty,0)+' equipos</strong></div><div><small>Consumo diario</small><br><strong>'+fmt(r.daily,3)+' kWh</strong></div><div><small>Demanda simultánea</small><br><strong>'+fmt(r.peakW,0)+' W</strong></div>';
+  byId('sun-slider').value=r.input.hsp;byId('sun-value').textContent=fmt(r.input.hsp,1)+' h';
+  byId('tariff-slider').value=r.input.tariff;byId('tariff-value').textContent='$'+fmt(r.input.tariff)+' / kWh';
+  byId('report-metrics').innerHTML='<div><strong>'+r.pv.total+' paneles</strong><small>Selección actual</small></div><div><strong>'+mxn(r.investment)+'</strong><small>Inversión estimada</small></div>';
+}
+byId('sun-slider').addEventListener('input',e=>{form.elements.namedItem('hsp').value=e.target.value;refresh();});
+byId('tariff-slider').addEventListener('input',e=>{form.elements.namedItem('tariff').value=e.target.value;refresh();});
+function selectResultView(id,focus=false) {
+  resultView=id;
+  document.querySelectorAll('[data-view]').forEach(button=>{const selected=button.dataset.view===id;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
+  document.querySelectorAll('.result-page').forEach(panel=>{panel.hidden=panel.id!=='view-'+id;});
+}
+byId('results').addEventListener('click',e=>{const button=e.target.closest('[data-view]');if(button)selectResultView(button.dataset.view);});
+byId('results').addEventListener('keydown',e=>{const button=e.target.closest('[data-view]');if(!button)return;const views=['overview','technical','economic'];let index=views.indexOf(button.dataset.view);if(e.key==='ArrowRight')index=(index+1)%3;else if(e.key==='ArrowLeft')index=(index+2)%3;else if(e.key==='Home')index=0;else if(e.key==='End')index=2;else return;e.preventDefault();selectResultView(views[index],true);});
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reducedMotion&&'IntersectionObserver' in window){const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target);}}),{threshold:.04});document.querySelectorAll('.work-area>section').forEach(section=>{section.classList.add('reveal-ready');reveal.observe(section);});}
+function updateReadingProgress(){const total=document.documentElement.scrollHeight-window.innerHeight;byId('reading-progress').style.transform='scaleX('+(total>0?Math.min(1,Math.max(0,window.scrollY/total)):0)+')';}
+window.addEventListener('scroll',updateReadingProgress,{passive:true});window.addEventListener('resize',updateReadingProgress);
+
 resetDemo();
 const sections = [...document.querySelectorAll('.work-area>section')];
 const sectionObserver = new IntersectionObserver(entries=>{
